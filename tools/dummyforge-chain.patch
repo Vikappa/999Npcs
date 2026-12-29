@@ -1,0 +1,42 @@
+--- a/Systems/ResidentBossSpace.cs
++++ b/Systems/ResidentBossSpace.cs
+@@ -60,6 +60,26 @@
+         (type is NPCID.EaterofWorldsHead or NPCID.EaterofWorldsBody or NPCID.EaterofWorldsTail ||
+          type == _dogHead || type == _dogBody || type == _dogTail);
+ 
++    private static int RequiredParts(IEntitySource source, int type)
++    {
++        if (type != NPCID.EaterofWorldsHead && type != _dogHead)
++            return 1;
++
++        // Calamity Death spawns three secondary heads. Each is one of
++        // the parts already budgeted by the initial Eater of Worlds.
++        if (type == NPCID.EaterofWorldsHead && source is EntitySource_Parent
++            { Entity: NPC { type: NPCID.EaterofWorldsHead } })
++            return 1;
++
++        // A world can switch Calamity difficulties after loading.
++        // Query at summon time. Older versions only expose GetNpcLimit.
++        if (ModLoader.TryGetMod("NineNpcs", out Mod nine) && nine.Version >= new Version(0, 5) &&
++            nine.Call("GetNpcChainSize", type) is int parts && parts > 1 && parts <= NpcSlotLimit.Value)
++            return parts;
++
++        return type == _dogHead ? DevourerParts : NPC.GetEaterOfWorldsSegmentsCount() + 2;
++    }
++
+     private static int Spawn(On_NPC.orig_NewNPC orig, IEntitySource source, int x, int y, int type,
+         int start, float ai0, float ai1, float ai2, float ai3, int target)
+     {
+@@ -73,8 +93,10 @@
+             _spawnTick = Main.GameUpdateCount;
+             _unspawnedParts = 0;
+         }
+-        int parts = type == NPCID.EaterofWorldsHead ? NPC.GetEaterOfWorldsSegmentsCount() + 2
+-            : type == _dogHead ? DevourerParts : 1;
++        int parts = RequiredParts(source, type);
++        // Zero means "no link" in worm AI. It cannot count as a free
++        // segment slot even when the caller uses NewNPC's default Start.
++        start = Math.Max(1, start);
+         int required = parts == 1 ? 1 : parts + _unspawnedParts;
+         // Vanilla scans forward from the previous segment. If something else
+         // took the last high slot between AI calls, allow a lower one as well.

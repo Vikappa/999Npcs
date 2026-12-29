@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\tModLoader.targets" Condition="Exists('..\..\tModLoader.targets')" />
+  <Import Project="..\tModLoader.targets" Condition="!Exists('..\..\tModLoader.targets')" />
+</Project>

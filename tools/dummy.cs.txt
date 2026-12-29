@@ -1,0 +1,365 @@
+// Compiled ONLY into the temporary copy of DummyForge by tools/dummy.sh.
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DummyForge.Content.NPCs;
+using DummyForge.Systems;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Terraria.Utilities;
+
+namespace DummyForge;
+
+public sealed class NineProbe : ModSystem {
+    const int Cap = 999;
+    const int Residents = ResidentWorld.Capacity;
+    ResidentWorld World => ModContent.GetInstance<ResidentWorld>();
+    ResidentBossSpace Space => ModContent.GetInstance<ResidentBossSpace>();
+    static IEnumerable<NPC> Active => Main.npc.Take(Cap).Where(n => n.active);
+    static int Away => Enumerable.Range(0, Residents).Count(ResidentBossSpace.IsSuspended);
+    static void Check(bool ok, string detail) {
+        if (!ok) throw new InvalidDataException("DummyForge probe: " + detail);
+    }
+    void Log(string message) => Mod.Logger.Info("PROBE " + message);
+
+    public override void PostSetupRecipes() {
+        string mode = Environment.GetEnvironmentVariable("NINENPCS_DUMMY");
+        if (!Main.dedServ || mode == null ||
+            !Environment.GetCommandLineArgs().Contains("-testservermodloading")) return;
+        bool calamity = mode is "calamity" or "both";
+        bool thorium = mode is "thorium" or "both";
+        Check(ModLoader.HasMod("NineNpcs") && NpcSlotLimit.Value == Cap && Main.npc.Length == Cap + 1, "slot API");
+        Check(ModLoader.HasMod("CalamityMod") == calamity && ModLoader.HasMod("CalamityModMusic") == calamity &&
+            ModLoader.HasMod("ThoriumMod") == thorium, "wrong mods");
+        Log($"DummyForge {Mod.Version}, NineNpcs {ModLoader.GetMod("NineNpcs").Version}, {mode}");
+        Main.netMode = NetmodeID.Server;
+        Main.gameMenu = false;
+        for (int i = 0; i < Main.maxPlayers; i++) Main.player[i] ??= new Player { whoAmI = i };
+        for (int i = 0; i <= 1; i++) {
+            Main.player[i].active = true;
+            Main.player[i].dead = false;
+            Main.player[i].ZoneCorrupt = true;
+            Main.player[i].position = new Vector2(6400, 3200);
+        }
+        for (int x = 100; x < 700; x++) {
+            var tile = Main.tile[x, 210];
+            tile.TileType = TileID.Ebonstone;
+            tile.HasTile = true;
+        }
+        Main.GameMode = 0;
+        HighSlot();
+        var eater = new Worm(NPCID.EaterofWorldsHead, NPCID.EaterofWorldsBody, NPCID.EaterofWorldsTail);
+        Worm dog = default;
+        if (thorium) Log($"Thorium {ModLoader.GetMod("ThoriumMod").Version}");
+        if (calamity) {
+            var cal = ModLoader.GetMod("CalamityMod");
+            int Part(string label) => cal.Find<ModNPC>("DevourerofGods" + label).Type;
+            dog = new Worm(Part("Head"), Part("Body"), Part("Tail"));
+            Log($"Calamity {cal.Version}, Music {ModLoader.GetMod("CalamityModMusic").Version}");
+        }
+        foreach (int difficulty in new[] {0, 1, 2}) {
+            Main.GameMode = difficulty;
+            Run(eater, NPC.GetEaterOfWorldsSegmentsCount() + 2);
+            if (calamity) Run(dog, 102);
+        }
+        Main.GameMode = 0;
+        MixedReservations(eater);
+        if (calamity) {
+            Joint(eater, dog);
+            if (Environment.GetEnvironmentVariable("DUMMY_SPECIAL") == "1") {
+                Variants(eater, dog);
+                CalamityChains();
+            }
+        }
+        Log("PASSED");
+    }
+
+    void Populate(int others, int residents) {
+        Space.ClearWorld();
+        World.ClearWorld();
+        Main.rand = new UnifiedRandom(134);
+        for (int i = 0; i <= Cap; i++)
+            Main.npc[i] = new NPC { whoAmI = i, active = i < others, type = i < others ? NPCID.BlueSlime : 0 };
+        for (int i = 0; i < residents; i++) {
+            ResidentWorld.ReceiveSlot(i, new ResidentProfile { Id = i.ToString("x32"), Name = $"DF{i}" });
+            int index = NPC.NewNPC(new EntitySource_Misc("NineProbe"), 1600 + 24 * i, 3200,
+                ResidentNPC.GetTypeForSlot(i));
+            Check(index == others + i && Main.npc[index].ModNPC is ResidentNPC r && r.Slot == i, $"resident {i} at {index}");
+            NPC resident = Main.npc[index];
+            resident.life = 123;
+            resident.homeless = false;
+            resident.homeTileX = 120 + 3 * i;
+            resident.homeTileY = 201;
+            WorldGen.TownManager.SetRoom(resident.type, resident.homeTileX, resident.homeTileY);
+        }
+    }
+
+    static void Intact(int others) {
+        Check(Main.npc.Take(others).Select((n, i) => n.active && n.whoAmI == i && n.type == NPCID.BlueSlime).All(b => b),
+            "unrelated NPC changed");
+        NPC sentinel = Main.npc[Cap];
+        Check(!sentinel.active && sentinel.type == 0 && sentinel.ai.All(v => v == 0), "sentinel modified");
+    }
+
+    static ResidentProjectile ProjectileOwner(int index, string id) {
+        // Simulate the ExtraAI payload, then re-encode through DummyForge.
+        var bits = new BitWriter();
+        bits.WriteBit(true);
+        using var buffer = new MemoryStream();
+        using var writer = new BinaryWriter(buffer);
+        using var reader = new BinaryReader(buffer);
+        bits.Flush(writer);
+        writer.Write((ushort)index);
+        writer.Write(id);
+        buffer.Position = 0;
+        var marker = new ResidentProjectile();
+        var projectile = new Projectile();
+        marker.ReceiveExtraAI(projectile, new BitReader(reader), reader);
+        Check(buffer.Position == buffer.Length, "projectile frame size");
+        long start = buffer.Position;
+        var outgoing = new BitWriter();
+        marker.SendExtraAI(projectile, outgoing, writer);
+        outgoing.Flush(writer);
+        buffer.Position = start;
+        Check(reader.ReadUInt16() == index && reader.ReadString() == id && new BitReader(reader).ReadBit()
+            && buffer.Position == buffer.Length, "projectile owner changed in transit");
+        return marker;
+    }
+
+    void HighSlot() {
+        Populate(Cap - 1, 1);
+        Check(!ResidentWorld.HasFreeNpcSlot(), "phantom vacancy");
+        NPC last = Main.npc[Cap - 1];
+        Main.netMode = NetmodeID.SinglePlayer;
+        string id = ResidentWorld.Get(0).Id;
+        var owner = ProjectileOwner(Cap - 1, id);
+        Check(ReferenceEquals(owner.Resolve(), last.ModNPC) && ProjectileOwner(Cap, id).Resolve() == null,
+            "projectile did not resolve 998 or accepted sentinel");
+        Check(ResidentWorld.EditSlot(Main.player[0], 0, id, new ResidentProfile { Name = "Updated" }) == ForgeResult.Edited
+            && last.GivenName == "Updated", "resident edit at slot 998");
+        Check(ResidentWorld.ResetSlot(Main.player[0], 0, id) == ForgeResult.Reset && !last.active &&
+            ResidentWorld.HasFreeNpcSlot() && ResidentWorld.Used == 0 && owner.Resolve() == null, "resident reset at slot 998");
+        Main.netMode = NetmodeID.Server;
+        ResidentWorld.ReceiveSlot(0, new ResidentProfile { Id = "different", Name = "Replacement" });
+        int replacement = NPC.NewNPC(new EntitySource_Misc("NineProbe"), 1600, 3200, ResidentNPC.GetTypeForSlot(0));
+        Check(replacement == Cap - 1 && owner.Resolve() == null, "stale projectile after slot reuse");
+        Intact(Cap - 1);
+        Log("resident at 998: capacity, edit, reset, projectile ownership and slot reuse OK");
+    }
+
+    readonly record struct Worm(int Head, int Body, int Tail) {
+        internal bool Part(NPC n) => n.type == Head || n.type == Body || n.type == Tail;
+        internal void Verify(int total, int copies = 1) {
+            var chain = Active.Where(Part).ToArray();
+            int h = Head, t = Tail;
+            Check(chain.Length == total && chain.Count(n => n.type == h) == copies && chain.Count(n => n.type == t) == copies,
+                $"worm {h}: got {chain.Length} parts, expected {total}");
+            var visited = new HashSet<int>();
+            foreach (var head in chain.Where(n => n.type == h)) {
+                var current = head;
+                visited.Add(head.whoAmI);
+                for (int i = 1; i < total / copies; i++) {
+                    int next = (int)current.ai[0];
+                    Check(next > 0 && next < Cap && visited.Add(next) && Main.npc[next].active &&
+                        Main.npc[next].type == (i == total / copies - 1 ? Tail : Body) && Main.npc[next].ai[1] == current.whoAmI,
+                        $"worm {h}: broken link {current.whoAmI} -> {next}");
+                    current = Main.npc[next];
+                }
+                Check(current.ai[0] == 0, $"worm {h}: tail points to another part");
+            }
+        }
+    }
+
+    void Advance(params Worm[] worms) {
+        for (int tick = 0; tick < 5; tick++) {
+            foreach (NPC n in Active)
+                if (worms.Any(w => w.Part(n))) n.AI();
+            Space.PostUpdateNPCs();
+        }
+    }
+
+    void Run(Worm worm, int total) {
+        // Even with all residents gone this would be one slot short.
+        Populate(Cap - total + 1, total - 1);
+        var snapshot = Active.Select(n => (n, n.target, n.timeLeft, ai: n.ai.ToArray())).ToArray();
+        NPC.SpawnBoss(6400, 3200, worm.Head, 0);
+        Check(Away == 0 && !Active.Any(worm.Part) && snapshot.All(s =>
+            ReferenceEquals(Main.npc[s.n.whoAmI], s.n) && s.n.active && s.n.target == s.target &&
+            s.n.timeLeft == s.timeLeft && s.n.ai.SequenceEqual(s.ai)), "failed summon mutated world");
+        Intact(Cap - total + 1);
+
+        foreach (int free in new[] {total, 1, 0}) {
+            int others = Cap - Residents - free;
+            Populate(others, Residents);
+            NPC.SpawnOnPlayer(0, worm.Head);
+            Check(Active.Count(n => n.type == worm.Head) == 1, $"missing head {worm.Head} free={free}");
+            Advance(worm);
+            worm.Verify(total);
+            Check(Away == total - free && Active.Count() == Cap && ResidentWorld.Used == Residents, "suspension count");
+            Intact(others);
+            if (free == 0) {
+                var tag = new TagCompound();
+                World.SaveWorldData(tag);
+                Space.SaveWorldData(tag);
+                using var buffer = new MemoryStream();
+                TagIO.ToStream(tag, buffer, true);
+                Space.ClearWorld();
+                World.ClearWorld();
+                var saved = TagIO.FromStream(new MemoryStream(buffer.ToArray()), true);
+                Space.LoadWorldData(saved);
+                World.LoadWorldData(saved);
+                Check(Away == total && ResidentWorld.Used == Residents, "suspended profiles after TagIO round-trip");
+            }
+            Active.Single(n => n.type == worm.Head).active = false;
+            for (int i = 0; i < 40; i++) Space.PostUpdateNPCs();
+            Check(Away == total - free, "resident returned before tail disappeared");
+            foreach (NPC n in Active.Where(worm.Part)) n.active = false;
+            if (free == 0) {
+                int taken = NPC.NewNPC(new EntitySource_Misc("NineProbe"), 2500, 3200, NPCID.Zombie);
+                NPC occupant = Main.npc[taken];
+                for (int i = 0; i < 80; i++) Space.PostUpdateNPCs();
+                Check(taken < Cap && occupant.active && occupant.type == NPCID.Zombie && ReferenceEquals(Main.npc[taken], occupant)
+                    && Away == 1 && Active.Count() == Cap, $"bad retry: taken={taken} away={Away} active={Active.Count()}");
+                Main.npc[taken].active = false;
+            }
+            for (int i = 0; i < 80; i++) Space.PostUpdateNPCs();
+            Check(Away == 0 && Active.Count() == Residents + others, "wrong population after fight");
+            for (int i = 0; i < Residents; i++) {
+                int type = ResidentNPC.GetTypeForSlot(i);
+                NPC n = Active.Single(n => n.type == type);
+                Check(n.life == 123 && n.GivenName == $"DF{i}" && ResidentWorld.Get(i).Id == i.ToString("x32")
+                    && !n.homeless && n.homeTileX == 120 + 3 * i && n.homeTileY == 201
+                    && WorldGen.TownManager.HasRoom(type, out Point home) && home == new Point(n.homeTileX, n.homeTileY)
+                    && n.Bottom == new Vector2(1600 + 24 * i, 3200), $"wrong restored resident {i}");
+            }
+            Intact(others);
+        }
+        Log($"mode={Main.GameMode} head={worm.Head} total={total}: abort, exact, 1/0 free, save and return OK");
+    }
+
+    void MixedReservations(Worm eater) {
+        Main.dayTime=false;
+        var destroyer=new Worm(NPCID.TheDestroyer,NPCID.TheDestroyerBody,NPCID.TheDestroyerTail);
+        // 147 vacant + 1 resident. Even suspending it cannot fit 82 + 67.
+        Populate(851,1);
+        NPC.SpawnBoss(6400,3200,destroyer.Head,0);
+        NPC.SpawnBoss(6400,3200,eater.Head,1);
+        Check(Active.Count(n=>n.type==destroyer.Head)==1 && !Active.Any(eater.Part) && Away==0,
+            "EoW took Destroyer's pending slots");
+        Advance(destroyer);
+        destroyer.Verify(82);
+        Intact(851);
+        // A high Start must not hide a resident and then allocate a lone head.
+        Populate(997,1);
+        int slot=NPC.NewNPC(new EntitySource_BossSpawn(Main.player[0]),6400,3200,eater.Head,998);
+        Check(slot==Cap && !Active.Any(eater.Part) && Away==0,"high-start partial chain");
+        Intact(997);
+        Log("mixed reservations and high Start OK");
+    }
+
+    void Joint(Worm eater, Worm dog) {
+        const int combined = 67 + 102;
+        Populate(Cap - combined, Residents);
+        NPC.SpawnOnPlayer(0, eater.Head);
+        NPC.SpawnOnPlayer(1, dog.Head);
+        Advance(eater, dog);
+        eater.Verify(67);
+        dog.Verify(102);
+        Check(Away == Residents && Active.Count() == Cap, "combined reservation");
+        foreach (NPC n in Active.Where(dog.Part)) n.active = false;
+        for (int i = 0; i < 80; i++) Space.PostUpdateNPCs();
+        Check(Away == Residents, "restored residents while another boss was active");
+        foreach (NPC n in Active.Where(eater.Part)) n.active = false;
+        // A replaced profile must not resurrect its previous owner on return.
+        ResidentWorld.ReceiveSlot(0, new ResidentProfile { Id = "replaced", Name = "Replacement" });
+        for (int i = 0; i < 80; i++) Space.PostUpdateNPCs();
+        Check(Away == 0 && Active.Count(n => n.ModNPC is ResidentNPC) == Residents - 1
+            && !NPC.AnyNPCs(ResidentNPC.GetTypeForSlot(0)), "restored a stale profile after simultaneous summons");
+        Intact(Cap - combined);
+        Log("simultaneous summons: 67 + 102, replacement during fight OK");
+    }
+
+    void CalamityChains() {
+        int Id(string name) => ModLoader.GetMod("CalamityMod").Find<ModNPC>(name).Type;
+        int Summon(int type) => NPC.NewNPC(new EntitySource_Misc("NineProbe"),6400,3200,type,1,Target:0);
+        Populate(Cap-4,0);
+        Check(Summon(Id("AresBody"))==Cap,"Ares missing arm was accepted");
+        Intact(Cap-4);
+        Populate(Cap-5,0);
+        int ares=Summon(Id("AresBody"));
+        Check(ares==Cap-5,"Ares");
+        Main.npc[ares].AI();
+        int slot=ares;
+        foreach (var arm in new[]{"AresLaserCannon","AresPlasmaFlamethrower","AresTeslaCannon","AresGaussNuke"}) {
+            slot++;
+            var n=Main.npc[slot];
+            Check(n.active && n.type==Id(arm) && n.realLife==ares && n.ai[1]==slot-1 &&
+                Main.npc[slot-1].ai[0]==slot,arm);
+        }
+        Intact(ares);
+        Log("Ares with four arms at 994..998 OK");
+        try {
+            Main.zenithWorld=true;
+            var storm=new Worm(Id("StormWeaverHead"),Id("StormWeaverBody"),Id("StormWeaverTail"));
+            var destroyer=new Worm(NPCID.TheDestroyer,NPCID.TheDestroyerBody,NPCID.TheDestroyerTail);
+            int total=NPC.GetDestroyerSegmentsCount()+2;
+            int filler=Cap-total-31;
+            Populate(filler,0);
+            int first=Summon(destroyer.Head);
+            int second=Summon(storm.Head);
+            Check(first==filler && second==first+1,"Zenith heads");
+            Main.npc[second].AI();
+            Main.npc[first].AI();
+            storm.Verify(11);
+            destroyer.Verify(total);
+            Check(Active.Count()==Cap-20,"Storm Weaver consumed other reservations");
+            Intact(filler);
+            Log("Zenith Storm Weaver and Destroyer concurrent, 20 slots left OK");
+        }
+        finally { Main.zenithWorld=false; }
+    }
+
+    void Variants(Worm eater, Worm dog) {
+        var calWorld = ModLoader.GetMod("CalamityMod").Code.GetType("CalamityMod.World.CalamityWorld", true);
+        var revenge = calWorld.GetField("revenge");
+        var death = calWorld.GetField("death");
+        Main.GameMode = 1;
+        bool ok = true;
+        void CheckVariant(string name, Worm worm, int total, int copies = 1) {
+            // With a single resident, an inflated reservation can veto an
+            // otherwise exact fit. With 150 it may suspend too many profiles.
+            foreach (int count in new[] {1, Residents}) {
+                int free = count == 1 ? total : 0;
+                int others = Cap - count - free;
+                Populate(others, count);
+                NPC.SpawnBoss(6400, 3200, worm.Head, 0);
+                Advance(worm);
+                int parts = Active.Count(worm.Part);
+                Log($"{name}: free={free}, parts={parts}/{total}, suspended={Away}/{total - free}");
+                Intact(others);
+                if (parts == total) worm.Verify(total, copies);
+                ok &= parts == total && Away == total - free;
+            }
+        }
+        try {
+            revenge.SetValue(null, true);
+            CheckVariant("Revengeance EoW", eater, 64);
+            death.SetValue(null, true);
+            CheckVariant("Death EoW", eater, 64, 4);
+            Main.zenithWorld = true;
+            CheckVariant("Zenith DoG", dog, 3);
+        }
+        finally {
+            Main.GameMode = 0;
+            Main.zenithWorld = false;
+            revenge.SetValue(null, false);
+            death.SetValue(null, false);
+        }
+        Check(ok, "mismatched reservations in special worlds");
+    }
+}

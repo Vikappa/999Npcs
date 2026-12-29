@@ -1,0 +1,4 @@
+displayName = SlotExamples
+author = 999Npcs tests
+version = 0.1.0
+side = Both

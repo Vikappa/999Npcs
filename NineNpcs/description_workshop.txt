@@ -1,0 +1,16 @@
+999Npcs — experimental native NPC slot expansion for Terraria tModLoader 2026.10.3.1.
+
+Raises the native NPC limit from 200 to 999 (slots 0–998). The game keeps index 999 for failed spawns. Supported segmented bosses reserve space as they spawn. If the whole chain cannot fit, the summon can fail. The mod also adapts recognized NPC index checks in other mods at load time. Type /npc999 compat for the report. Custom AI, private arrays and packet formats may need separate support.
+
+Requirements:
+- Original tModLoader 2026.10.3.1. Install the SAME package on the server and on every client (standard package verification applies; mismatched engine/Calamity/Thorium builds are rejected by design).
+- Disable any other NPC limit extension.
+- Use official Workshop releases of Calamity 2.2.4 (+ Music) and Thorium 1.7.3.0; unofficial local copies with the same steam id can take precedence.
+
+Commands: /npc999 (census and boss count), /npc999 info (world data and NPC census), /npc999 compat (adaptation report). On a dedicated server the same answers come as chat text.
+
+Known issues:
+- Calamity 2.2.4 can crash during small world generation (PlaceShimmerShrine) even without 999Npcs. Try a medium world.
+- Experimental build: testing was headless (real dedicated server plus protocol peers). Full client battles, graphics, late joins, reconnection and full-load performance are NOT verified yet. Use disposable worlds and keep a complete backup (including .twld files) before opening a 999Npcs world with a lower limit.
+
+DummyForge is optional. Its resident suspension can free space for Eater of Worlds and Devourer of Gods. Use the same build of each mod on every peer.

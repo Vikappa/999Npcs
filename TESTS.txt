@@ -1,0 +1,86 @@
+999Npcs 0.1.0 — 27/12/2026
+SHA-256 NineNpcs.tmod 6c040791e3bfd74da4a1e543d837cb1046ec17775ba0b24bb26766e991d83021
+SHA-256 tModLoader.dll a77d5c150323acb3cf12dd13c5ce2b928eeced9b99768cd59f71a81a68027141
+
+Estratti server.log filtrati sul nome della mod e sul completamento del caricamento.
+
+Prova con release ufficiali
+[03:08:08.881] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[03:08:08.881] [Main Thread/INFO] [NineNpcs]: CalamityMod 2.2.4
+[03:08:08.890] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: CalamityMod.CalamityUtils::ReadModNPC
+[03:08:13.331] [Main Thread/INFO] [NineNpcs]: CalamityMod: 237 hooks
+[03:08:13.331] [Main Thread/INFO] [NineNpcs]: ThoriumMod 1.7.3.0
+[03:08:13.577] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Scenes.EventSceneBase`1::IsSceneEffectActive
+[03:08:15.626] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Projectiles.Healer.BaseLotusPro`1::AI
+[03:08:16.385] [Main Thread/INFO] [NineNpcs]: ThoriumMod: 309 hooks
+[03:08:21.069] [Main Thread/INFO] [NineNpcs]: CalamityMod/Crabulon active in slot 996
+[03:08:21.069] [Main Thread/INFO] [NineNpcs]: ThoriumMod/LichHeadless active in slot 997
+[03:08:21.072] [Main Thread/INFO] [NineNpcs]: Packet checks OK for loaded mod helpers, 999 slots
+[03:08:21.118] [Main Thread/INFO] [NineNpcs]: SyncNPC packet checks OK, 999 slots
+[03:08:21.118] [Main Thread/INFO] [NineNpcs]: SELFTEST PASSED: 999 NPCs, boss at 998, overflow sentinel, targeting
+[03:08:21.281] [Main Thread/INFO] [tML]: Mod Load Completed in 28730ms
+
+Rilettura in un secondo processo
+[03:08:40.001] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[03:08:40.001] [Main Thread/INFO] [NineNpcs]: CalamityMod 2.2.4
+[03:08:40.010] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: CalamityMod.CalamityUtils::ReadModNPC
+[03:08:44.485] [Main Thread/INFO] [NineNpcs]: CalamityMod: 237 hooks
+[03:08:44.485] [Main Thread/INFO] [NineNpcs]: ThoriumMod 1.7.3.0
+[03:08:44.805] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Scenes.EventSceneBase`1::IsSceneEffectActive
+[03:08:47.699] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Projectiles.Healer.BaseLotusPro`1::AI
+[03:08:48.894] [Main Thread/INFO] [NineNpcs]: ThoriumMod: 309 hooks
+[03:08:53.797] [Main Thread/INFO] [NineNpcs]: REPLAY PASSED: 999 NPCs reconstructed from server frames
+[03:08:53.979] [Main Thread/INFO] [tML]: Mod Load Completed in 29709ms
+
+Prova con sola 999Npcs
+[03:09:08.012] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[03:09:08.582] [Main Thread/INFO] [NineNpcs]: Packet checks OK for loaded mod helpers, 999 slots
+[03:09:08.621] [Main Thread/INFO] [NineNpcs]: SyncNPC packet checks OK, 999 slots
+[03:09:08.621] [Main Thread/INFO] [NineNpcs]: SELFTEST PASSED: 999 NPCs, boss at 998, overflow sentinel, targeting
+[03:09:08.668] [Main Thread/INFO] [tML]: Mod Load Completed in 5632ms
+
+999Npcs 0.2.0 — 27/12/2026
+SHA-256 NineNpcs.tmod 4f6e9fd3341bc8fa5e88b1901e7fbd0701047e87832124cd52cecf3f331e0b50
+SHA-256 tModLoader.dll a77d5c150323acb3cf12dd13c5ce2b928eeced9b99768cd59f71a81a68027141
+
+Novità: menu "Info mondo" (ModConfig ClientSide con elemento UI personalizzato,
+comando /npc999 info, pulsante Config in Gestisci mod). Compilazione con zero
+errori e zero avvisi. La config è caricata durante il caricamento della mod
+(AutoloadConfig -> ConfigManager.Add, clone JSON e chiavi di localizzazione)
+senza crash in modalità server headless. La grafica del menu non è verificabile
+in modalità server: il caricamento è verificato, il rendering no.
+
+Prova con release ufficiali
+[13:12:39.734] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[13:12:39.734] [Main Thread/INFO] [NineNpcs]: CalamityMod 2.2.4
+[13:12:39.737] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: CalamityMod.CalamityUtils::ReadModNPC
+[13:12:43.022] [Main Thread/INFO] [NineNpcs]: CalamityMod: 237 hooks
+[13:12:43.022] [Main Thread/INFO] [NineNpcs]: ThoriumMod 1.7.3.0
+[13:12:43.122] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Scenes.EventSceneBase`1::IsSceneEffectActive
+[13:12:43.502] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Projectiles.Healer.BaseLotusPro`1::AI
+[13:12:43.730] [Main Thread/INFO] [NineNpcs]: ThoriumMod: 309 hooks
+[13:12:47.163] [Main Thread/INFO] [NineNpcs]: CalamityMod/Crabulon active in slot 996
+[13:12:47.163] [Main Thread/INFO] [NineNpcs]: ThoriumMod/LichHeadless active in slot 997
+[13:12:47.184] [Main Thread/INFO] [NineNpcs]: Packet checks OK for loaded mod helpers, 999 slots
+[13:12:47.221] [Main Thread/INFO] [NineNpcs]: SyncNPC packet checks OK, 999 slots
+[13:12:47.221] [Main Thread/INFO] [NineNpcs]: SELFTEST PASSED: 999 NPCs, boss at 998, overflow sentinel, targeting
+[13:12:47.500] [Main Thread/INFO] [tML]: Mod Load Completed in 14799ms
+
+Rilettura in un secondo processo
+[13:12:56.631] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[13:12:56.631] [Main Thread/INFO] [NineNpcs]: CalamityMod 2.2.4
+[13:12:56.634] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: CalamityMod.CalamityUtils::ReadModNPC
+[13:12:59.926] [Main Thread/INFO] [NineNpcs]: CalamityMod: 237 hooks
+[13:12:59.926] [Main Thread/INFO] [NineNpcs]: ThoriumMod 1.7.3.0
+[13:13:00.022] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Scenes.EventSceneBase`1::IsSceneEffectActive
+[13:13:00.394] [Main Thread/WARN] [NineNpcs]: Open generic method not hooked: ThoriumMod.Projectiles.Healer.BaseLotusPro`1::AI
+[13:13:00.634] [Main Thread/INFO] [NineNpcs]: ThoriumMod: 309 hooks
+[13:13:04.066] [Main Thread/INFO] [NineNpcs]: REPLAY PASSED: 999 NPCs reconstructed from server frames
+[13:13:04.188] [Main Thread/INFO] [tML]: Mod Load Completed in 14473ms
+
+Prova con sola 999Npcs
+[13:13:14.309] [Main Thread/INFO] [NineNpcs]: tModLoader: 218 hooks
+[13:13:14.694] [Main Thread/INFO] [NineNpcs]: Packet checks OK for loaded mod helpers, 999 slots
+[13:13:14.723] [Main Thread/INFO] [NineNpcs]: SyncNPC packet checks OK, 999 slots
+[13:13:14.723] [Main Thread/INFO] [NineNpcs]: SELFTEST PASSED: 999 NPCs, boss at 998, overflow sentinel, targeting
+[13:13:14.765] [Main Thread/INFO] [tML]: Mod Load Completed in 4145ms

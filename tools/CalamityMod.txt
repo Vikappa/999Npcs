@@ -1,0 +1,6 @@
+CalamityMod.CalamityUtils::SpawnBossOnPosUsingItem 0x0059 200
+CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuSystem::SpawnBrainNoMessage 0x0049 200
+CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuSystem::SpawnBrainNoMessage 0x00b0 200
+CalamityMod.NPCs.TownNPCs.ShadySalesmanSpawnSystem::PreUpdateWorld 0x0067 200
+CalamityMod.NPCs.TownNPCs.ShadySalesmanSpawnSystem::PreUpdateWorld 0x00ca 200
+CalamityMod.ILEditing.ILChanges::DashMovementEdits 0x02b0 200

@@ -1,0 +1,239 @@
+7614607c-68d0-4303-b15c-f81f41595072
+100663588 CalamityMod.CalamityNetcode::SyncNPC 13:field
+100663589 CalamityMod.CalamityNetcode::SyncNPC 7:field
+100663895 CalamityMod.CalamityUtils::IndexInRange 2:field
+100664034 CalamityMod.CalamityUtils::WriteWhoAmI 7:WriteNpc
+100664035 CalamityMod.CalamityUtils::WriteWhoAmI 2:field
+100664038 CalamityMod.CalamityUtils::ReadModNPC 2:ReadNpc
+100664039 CalamityMod.CalamityUtils::ReadModNPC 2:ReadNpc
+100664040 CalamityMod.CalamityUtils::ReadNPC 4:field
+100664057 CalamityMod.CalamityUtils::ClosestNPCToAngle 66:field
+100664058 CalamityMod.CalamityUtils::MinionHoming 9:field
+100664080 CalamityMod.CalamityUtils::SpawnBossOnPosUsingItem 30:200
+100664171 CalamityMod.CalamityUtils::SpawnOrb 5:field
+100664461 CalamityMod.World.AstralBiome::GenerateAstralMeteor 270:field
+100725891 CalamityMod.UI.BossHealthBarManager/<>c::<SetupRequirementsList>b__21_1 35:field
+100665728 CalamityMod.UI.VanillaBossBars.ExoMechsBossBar::FindMechsAgain 68:field
+100674882 CalamityMod.Packets.PlaceAltCritterPacket::HandlePacket 39:field
+100674902 CalamityMod.Packets.SpawnBossOnPositionPacket::HandlePacket 46:field
+100674907 CalamityMod.Packets.SpawnNPCOnPlayerPacket::HandlePacket 33:field
+100674921 CalamityMod.Packets.SyncCalamityNPCAIArrayPacket::Send 7:WriteNpc
+100674922 CalamityMod.Packets.SyncCalamityNPCAIArrayPacket::HandlePacket 2:ReadNpc
+100674926 CalamityMod.Packets.SyncNPCMotionDataToServerPacket::Send 7:WriteNpc
+100674927 CalamityMod.Packets.SyncNPCMotionDataToServerPacket::HandlePacket 2:ReadNpc
+100674931 CalamityMod.Packets.SyncNPCPosAndRotOnlyPacket::Send 7:WriteNpc
+100674932 CalamityMod.Packets.SyncNPCPosAndRotOnlyPacket::HandlePacket 2:ReadNpc
+100674941 CalamityMod.Packets.SyncVanillaNPCLocalAIArrayPacket::Send 7:WriteNpc
+100674942 CalamityMod.Packets.SyncVanillaNPCLocalAIArrayPacket::HandlePacket 2:ReadNpc
+100675144 CalamityMod.Packets.Entities.DemonicFlamesSyncPacket::Send 7:WriteNpc
+100675145 CalamityMod.Packets.Entities.DemonicFlamesSyncPacket::HandlePacket 2:ReadNpc
+100675149 CalamityMod.Packets.Entities.DemonSwordImpalesSyncPacket::Send 7:WriteNpc
+100675150 CalamityMod.Packets.Entities.DemonSwordImpalesSyncPacket::HandlePacket 2:ReadNpc
+100675154 CalamityMod.Packets.Entities.GlaiveShredPacket::Send 7:WriteNpc
+100675155 CalamityMod.Packets.Entities.GlaiveShredPacket::HandlePacket 2:ReadNpc
+100675159 CalamityMod.Packets.Entities.ManaBurnSyncPacket::Send 7:WriteNpc
+100675160 CalamityMod.Packets.Entities.ManaBurnSyncPacket::HandlePacket 2:ReadNpc
+100675164 CalamityMod.Packets.Entities.RequestApplyTheGiftPacket::Send 14:WriteNpc
+100675165 CalamityMod.Packets.Entities.RequestApplyTheGiftPacket::HandlePacket 5:ReadNpc
+100675169 CalamityMod.Packets.Entities.TheGiftEffectsPacket::Send 7:WriteNpc
+100675170 CalamityMod.Packets.Entities.TheGiftEffectsPacket::HandlePacket 2:ReadNpc
+100676328 CalamityMod.NPCs.BaseWormNPC::SpawnHitboxes 23:field
+100676349 CalamityMod.NPCs.CalamityDrawParameterNPC::Load 0:field 5:field
+100676352 CalamityMod.NPCs.CalamityDrawParameterNPC::ResetParameters 9:field
+100676353 CalamityMod.NPCs.CalamityDrawParameterNPC::PreAI 10:field
+100676402 CalamityMod.NPCs.CalamityGlobalNPC::HitEffect 232:field 399:field
+100676405 CalamityMod.NPCs.CalamityGlobalNPC::AttemptToSpawnLabCritters 246:field
+100676523 CalamityMod.NPCs.CalamityVanillaAIOverrideNPC::GetVanillaAIOverrideToApply 10:field
+100727092 CalamityMod.NPCs.VanillaNPCAIOverrides.RegularEnemies.RevengeanceAndDeathAI/FighterAI::AI 2662:field
+100727096 CalamityMod.NPCs.VanillaNPCAIOverrides.RegularEnemies.RevengeanceAndDeathAI/FlyingAI::AI 1569:field 1914:field
+100727098 CalamityMod.NPCs.VanillaNPCAIOverrides.RegularEnemies.RevengeanceAndDeathAI/FlyingFishAI::AI 600:field
+100727126 CalamityMod.NPCs.VanillaNPCAIOverrides.RegularEnemies.RevengeanceAndDeathAI/StarCellAI::AI 491:field 1306:field 1447:field
+100727136 CalamityMod.NPCs.VanillaNPCAIOverrides.RegularEnemies.RevengeanceAndDeathAI/WormAI::AI 2695:field 2753:field 3490:field
+100676658 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.CultistAI::AI 756:field 1168:field 1555:field 1861:field 2185:field 2560:field 3468:field 3803:field
+100676675 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.DestroyerAI::AI 68:field 430:field 524:field 1086:field 1809:field
+100727144 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.DestroyerAI/ProbeAI::AI 243:field 279:field
+100727146 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.DukeFishronAI/DetonatingBubbleAI::AI 323:field
+100676681 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.EaterOfWorldsAI::AI 2221:field 2759:field
+100676692 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.EyeOfCthulhuAI::AI 906:field 1480:field 3396:field
+100676701 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.KingSlimeAI::AI 2035:field
+100676717 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.QueenBeeAI::AI 197:field 272:field
+100676720 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.QueenSlimeAI::AI 3652:field
+100676725 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.SkeletronAI::AI 334:field 2151:field 2255:field 2490:field
+100727178 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.TwinsAI/RetinazerAI::AI 299:field
+100727180 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.TwinsAI/SpazmatismAI::AI 319:field
+100676736 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.WallOfFleshAI::AI 192:field 1466:field
+100676878 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::CreeperSwipes 73:brain 136:brain 162:brain 194:brain 403:brain
+100676879 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::CreeperSwings 161:brain 295:brain 320:brain 368:brain
+100676880 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::CreeperOrbit 88:brain 310:brain 401:brain
+100676884 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::Bloodletting 126:brain 129:brain 135:brain 141:brain 191:brain 198:brain 205:brain 587:brain 594:brain
+100676888 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::IllusionTrick 324:brain 333:brain 431:brain 451:brain 463:brain
+100676890 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::SendExtraAI 85:brain 91:brain
+100676891 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::ReceiveExtraAI 85:brain
+100676910 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::<CreeperSwings>b__264_0 13:brain
+100676911 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuAI::<CreeperSwings>b__264_1 13:brain
+100676920 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.BrainOfCthulhuSystem::SpawnBrainNoMessage 26:200 62:200
+100676950 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.CreeperAI::CreeperSwipes 16:brain
+100676951 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.CreeperAI::CreeperSwings 3:brain 317:brain 667:brain
+100676952 CalamityMod.NPCs.VanillaNPCAIOverrides.Bosses.BrainOfCthulhu.CreeperAI::CreeperOrbit 122:brain 231:brain
+100677097 CalamityMod.NPCs.TownNPCs.ShadySalesmanSpawnSystem::PreUpdateWorld 41:200 80:200
+100677609 CalamityMod.NPCs.StormWeaver.StormWeaverHead::AI 315:field
+100677614 CalamityMod.NPCs.StormWeaver.StormWeaverHead::CheckDead 30:field
+100677672 CalamityMod.NPCs.SlimeGod.CrimulanPaladin::AI 3054:field
+100677683 CalamityMod.NPCs.SlimeGod.EbonianPaladin::AI 3264:field
+100677695 CalamityMod.NPCs.SlimeGod.SlimeGodCore::AI 704:field 843:field
+100677711 CalamityMod.NPCs.SlimeGod.SplitCrimulanPaladin::AI 2837:field
+100677725 CalamityMod.NPCs.SlimeGod.SplitEbonianPaladin::AI 3040:field
+100678072 CalamityMod.NPCs.PrimordialWyrm.PrimordialWyrmHead::AI 481:field
+100678116 CalamityMod.NPCs.Polterghast.Polterghast::BossHeadRotation 16:get_TranslatedTargetIndex
+100678145 CalamityMod.NPCs.Polterghast.PolterPhantom::BossHeadRotation 1:field
+100678324 CalamityMod.NPCs.Perforator.PerforatorHeadLarge::AI 1029:field
+100678338 CalamityMod.NPCs.Perforator.PerforatorHeadMedium::AI 799:field
+100678353 CalamityMod.NPCs.Perforator.PerforatorHeadSmall::AI 668:field
+100678491 CalamityMod.NPCs.Other.VolatileSlime::AI 365:field
+100678580 CalamityMod.NPCs.NormalNPCs.CalamityRegularEnemyAI::UnicornAI 205:field
+100679100 CalamityMod.NPCs.NormalNPCs.WildBumblebirb::AI 142:field
+100679333 CalamityMod.NPCs.Leviathan.Anahita::AI 974:field
+100679371 CalamityMod.NPCs.Leviathan.Leviathan::AI 433:field
+100679454 CalamityMod.NPCs.HiveMind.HiveMind::AI 823:field 1187:field 3118:field
+100679537 CalamityMod.NPCs.ExoMechs.Thanatos.ThanatosBody1::ModifyTypeName 11:field
+100679556 CalamityMod.NPCs.ExoMechs.Thanatos.ThanatosBody2::ModifyTypeName 11:field
+100679574 CalamityMod.NPCs.ExoMechs.Thanatos.ThanatosHead::AI 704:field
+100679605 CalamityMod.NPCs.ExoMechs.Thanatos.ThanatosTail::ModifyTypeName 11:field
+100679620 CalamityMod.NPCs.ExoMechs.Artemis.Artemis::AI 1396:field
+100679654 CalamityMod.NPCs.ExoMechs.Ares.AresBody::AI 1199:field
+100679685 CalamityMod.NPCs.ExoMechs.Ares.AresGaussNuke::AI 673:field
+100679689 CalamityMod.NPCs.ExoMechs.Ares.AresGaussNuke::ModifyTypeName 6:field
+100679702 CalamityMod.NPCs.ExoMechs.Ares.AresLaserCannon::AI 768:field
+100679706 CalamityMod.NPCs.ExoMechs.Ares.AresLaserCannon::ModifyTypeName 6:field
+100679719 CalamityMod.NPCs.ExoMechs.Ares.AresPlasmaFlamethrower::AI 718:field
+100679723 CalamityMod.NPCs.ExoMechs.Ares.AresPlasmaFlamethrower::ModifyTypeName 6:field
+100679736 CalamityMod.NPCs.ExoMechs.Ares.AresTeslaCannon::AI 721:field
+100679740 CalamityMod.NPCs.ExoMechs.Ares.AresTeslaCannon::ModifyTypeName 6:field
+100679757 CalamityMod.NPCs.ExoMechs.Apollo.Apollo::AI 1281:field
+100679869 CalamityMod.NPCs.DevourerofGods.DevourerofGodsBody::PreDraw 8:field
+100679893 CalamityMod.NPCs.DevourerofGods.DevourerofGodsHead::AI 485:field
+100679929 CalamityMod.NPCs.DevourerofGods.DevourerofGodsTail::PreDraw 8:field
+100679955 CalamityMod.NPCs.DesertScourge.DesertNuisanceBodyYoung::AI 276:field
+100679969 CalamityMod.NPCs.DesertScourge.DesertNuisanceHead::AI 841:field
+100679983 CalamityMod.NPCs.DesertScourge.DesertNuisanceHeadYoung::AI 1062:field
+100680006 CalamityMod.NPCs.DesertScourge.DesertNuisanceTailYoung::AI 115:field
+100680035 CalamityMod.NPCs.DesertScourge.DesertScourgeHead::AI 1609:field
+100680106 CalamityMod.NPCs.Cryogen.Cryogen::AI 560:field
+100680220 CalamityMod.NPCs.Crabulon.Crabulon::AI 3837:field
+100680241 CalamityMod.NPCs.CeaselessVoid.CeaselessVoid::AI 1515:field 1590:field
+100680352 CalamityMod.NPCs.Bumblebirb.DraconicSwarmer::AI 125:field
+100680413 CalamityMod.NPCs.AstrumDeus.AstrumDeusBody::AI 446:field
+100680427 CalamityMod.NPCs.AstrumDeus.AstrumDeusHead::AI 436:field 569:field 861:field 1642:field
+100680447 CalamityMod.NPCs.AstrumDeus.AstrumDeusTail::AI 418:field
+100680505 CalamityMod.NPCs.Astral.Astraglomerate::HitEffect 64:field
+100680696 CalamityMod.NPCs.AquaticScourge.AquaticScourgeBody::AI 444:field
+100680711 CalamityMod.NPCs.AquaticScourge.AquaticScourgeBodyAlt::AI 297:field
+100680746 CalamityMod.NPCs.AquaticScourge.AquaticScourgeTail::AI 297:field
+100681082 CalamityMod.NPCs.Abyss.ColossalSquid::AI 1360:field
+100681156 CalamityMod.NPCs.Abyss.EidolonWyrmHead::AI 477:field
+100681427 CalamityMod.Projectiles.CalamityGlobalProjectile::PreAI 1330:field 4950:field 5596:field 5894:field 5950:field
+100681436 CalamityMod.Projectiles.CalamityGlobalProjectile::ModifyHitNPC 500:field
+100681488 CalamityMod.Projectiles.CommonProjectileAI::ChargingMinionAI 237:field
+100681492 CalamityMod.Projectiles.CommonProjectileAI::ModifyHitNPCSticky 274:field
+100681494 CalamityMod.Projectiles.CommonProjectileAI::StickyProjAI 57:field
+100681722 CalamityMod.Projectiles.Typeless.ArcZap::SpawnArc 39:field
+100681735 CalamityMod.Projectiles.Typeless.ArtifactOfResilienceShards::AI 537:field
+100681811 CalamityMod.Projectiles.Typeless.BasicPlagueBee::AI 321:field
+100681928 CalamityMod.Projectiles.Typeless.BossRushEffectThing::OnKill 45:field
+100682143 CalamityMod.Projectiles.Typeless.Elumphant::HopAttack 536:field
+100682314 CalamityMod.Projectiles.Typeless.FungalClumpMinion::AI 429:field
+100683125 CalamityMod.Projectiles.Typeless.TransformerBlob::AI 281:field
+100683552 CalamityMod.Projectiles.Pets.Sparks::Pickup 241:field
+100683554 CalamityMod.Projectiles.Pets.Sparks::AI 379:field
+100683798 CalamityMod.Projectiles.Melee.ArkoftheCosmosSwungBlade::AI 555:field
+100683856 CalamityMod.Projectiles.Melee.ArkoftheElementsSwungBlade::AI 346:field
+100683950 CalamityMod.Projectiles.Melee.BasherHoldout::ResetVariables 14:field
+100683989 CalamityMod.Projectiles.Melee.BladecrestOathswordThrownBlade::AI 677:field
+100684215 CalamityMod.Projectiles.Melee.PureClarity::UseStyle 57:field
+100684268 CalamityMod.Projectiles.Melee.CometQuasherHoldout::UseStyle 67:field
+100684396 CalamityMod.Projectiles.Melee.Cyclone::AI 259:field
+100684527 CalamityMod.Projectiles.Melee.DevilsDevastationHoldout::UseStyle 345:field
+100684551 CalamityMod.Projectiles.Melee.DevilsDevastationThrownBlade::AI 440:field
+100684692 CalamityMod.Projectiles.Melee.EarthHoldout::UseStyle 158:field
+100684791 CalamityMod.Projectiles.Melee.ExaltedOathbladeHoldout::UseStyle 190:field
+100684811 CalamityMod.Projectiles.Melee.ExaltedOathbladeThrownBlade::AI 331:field
+100684992 CalamityMod.Projectiles.Melee.ForbiddenOathbladeHoldout::UseStyle 307:field
+100685016 CalamityMod.Projectiles.Melee.ForbiddenOathbladeThrownBlade::AI 386:field
+100685312 CalamityMod.Projectiles.Melee.GrandDadHoldout::ResetVariables 14:field
+100685336 CalamityMod.Projectiles.Melee.GrandGuardianHoldout::UseStyle 67:field
+100685367 CalamityMod.Projectiles.Melee.HellkiteHoldout::UseStyle 657:field
+100685383 CalamityMod.Projectiles.Melee.HolyColliderHoldout::UseStyle 616:field
+100685575 CalamityMod.Projectiles.Melee.MajesticGuardHoldout::UseStyle 67:field
+100685867 CalamityMod.Projectiles.Melee.TruePureClarity::UseStyle 146:field
+100686028 CalamityMod.Projectiles.Melee.NeptunesBountyProjectile::AI 618:field
+100686070 CalamityMod.Projectiles.Melee.OldLordClaymoreHoldout::UseStyle 70:field
+100686445 CalamityMod.Projectiles.Melee.ScourgeoftheCosmosMini::AI 309:field
+100686497 CalamityMod.Projectiles.Melee.SkytideDragoonHoldout::UseStyle 110:field
+100686661 CalamityMod.Projectiles.Melee.StellarStrikerHoldout::UseStyle 67:field
+100688485 CalamityMod.Projectiles.Magic.ChronoIcicleLarge::AI 357:field
+100688882 CalamityMod.Projectiles.Magic.FrigidflashBoltProjectile::OnTileCollide 22:field
+100688892 CalamityMod.Projectiles.Magic.FrostBoltProjectile::OnTileCollide 14:field
+100688942 CalamityMod.Projectiles.Magic.GhastlyBlast::AI 594:field
+100689330 CalamityMod.Projectiles.Magic.LightningArc::AI 110:field
+100689625 CalamityMod.Projectiles.Magic.NuclearFuryProjectile::AI 316:field
+100690190 CalamityMod.Projectiles.Magic.Shadowbolt::AI 156:field
+100691027 CalamityMod.Projectiles.Magic.WulfrumBolt::get_Target 12:field
+100692888 CalamityMod.Projectiles.Ranged.FlashRoundProj::OnTileCollide 148:field
+100692963 CalamityMod.Projectiles.Ranged.GodSlayerSlugProj::TurnBlue 44:field
+100693949 CalamityMod.Projectiles.Ranged.PristineSecondary::AI 59:field
+100694210 CalamityMod.Projectiles.Ranged.SepticSkewerHarpoon::AI 236:field
+100694508 CalamityMod.Projectiles.Ranged.StarmadaHitProj::AI 132:field
+100694558 CalamityMod.Projectiles.Ranged.StarmageddonBinaryStarCenter::AI 189:field
+100694559 CalamityMod.Projectiles.Ranged.StarmageddonBinaryStarCenter::ModifyHitNPC 298:field
+100695204 CalamityMod.Projectiles.DraedonsArsenal.AugerPull::AI 156:field 284:field
+100695388 CalamityMod.Projectiles.DraedonsArsenal.NidhoggExplosion::AI 98:field
+100696693 CalamityMod.Projectiles.Boss.HolyAura::AI 6:field
+100697020 CalamityMod.Projectiles.Boss.MushBombFall::OnKill 159:field
+100698589 CalamityMod.Projectiles.Summon.BlackHawkSummon::AI 303:field
+100698745 CalamityMod.Projectiles.Summon.Calamitamini::AI 319:field
+100698751 CalamityMod.Projectiles.Summon.Cataclymini::AI 313:field
+100698799 CalamityMod.Projectiles.Summon.CausticStaffSummon::AI 264:field
+100698925 CalamityMod.Projectiles.Summon.CosmicViperSplittingRocket::AI 548:field
+100698935 CalamityMod.Projectiles.Summon.CosmicViperSummon::AI 308:field
+100699199 CalamityMod.Projectiles.Summon.EndoHydraHead::AI 227:field
+100699434 CalamityMod.Projectiles.Summon.GastricBelcher::AI 330:field
+100699457 CalamityMod.Projectiles.Summon.GhostFire::FindTarget 72:field
+100699587 CalamityMod.Projectiles.Summon.HauntedDishes::AI 456:field 1217:field
+100699649 CalamityMod.Projectiles.Summon.HomingGammaBullet::FindTarget 171:field
+100699667 CalamityMod.Projectiles.Summon.HowlsHeartHowl::AI 280:field
+100699681 CalamityMod.Projectiles.Summon.HydrothermicVent::AI 407:field
+100699714 CalamityMod.Projectiles.Summon.IceSentry::AI 210:field
+100700248 CalamityMod.Projectiles.Summon.PlagueBeeSmall::AI 249:field
+100700481 CalamityMod.Projectiles.Summon.ProfanedCrystalRogueShard::ai 248:field
+100700760 CalamityMod.Projectiles.Summon.SepulcherMinion::AI 146:field
+100700779 CalamityMod.Projectiles.Summon.Shellfish::AI 284:field 726:field
+100700780 CalamityMod.Projectiles.Summon.Shellfish::ModifyHitNPC 321:field
+100701172 CalamityMod.Projectiles.Summon.VileFeederSummon::AI 271:field
+100701174 CalamityMod.Projectiles.Summon.VileFeederSummon::ModifyHitNPC 318:field
+100701351 CalamityMod.Projectiles.Summon.WulfrumEnergyBurst::get_Target 12:field
+100701366 CalamityMod.Projectiles.Summon.WulfrumFusionBolt::get_Target 12:field
+100701399 CalamityMod.Projectiles.Summon.Umbrella.MagicArrow::AI 119:field
+100701420 CalamityMod.Projectiles.Summon.Umbrella.MagicAxe::AI 119:field
+100701474 CalamityMod.Projectiles.Summon.Umbrella.MagicHammer::AI 119:field
+100701501 CalamityMod.Projectiles.Summon.Umbrella.MagicRifle::AI 145:field
+100701928 CalamityMod.Projectiles.Rogue.AntumbraShardProjectile::AI 753:field
+100702725 CalamityMod.Projectiles.Rogue.ElephantKillerThrown::Thrown 98:field
+100702727 CalamityMod.Projectiles.Rogue.ElephantKillerThrown::Reset 17:field
+100702832 CalamityMod.Projectiles.Rogue.ExorcismProj::AI 133:field 576:field
+100702987 CalamityMod.Projectiles.Rogue.FrostyFlareProj::AI 198:field
+100702995 CalamityMod.Projectiles.Rogue.FrostyFlareStealth::AI 170:field
+100703410 CalamityMod.Projectiles.Rogue.LeviathanTooth::AI 345:field
+100703465 CalamityMod.Projectiles.Rogue.LuxorsGiftRogue::OnTileCollide 57:field
+100703504 CalamityMod.Projectiles.Rogue.MalachiteStealth::AI 93:field
+100703571 CalamityMod.Projectiles.Rogue.MoltenAmputatorProj::AI 64:field
+100703671 CalamityMod.Projectiles.Rogue.NanoblackStrike::get_InvalidTarget 6:field
+100703800 CalamityMod.Projectiles.Rogue.PlaguenadeBee::AI 180:field
+100703909 CalamityMod.Projectiles.Rogue.PumpkaboomBig::AI 215:field
+100704170 CalamityMod.Projectiles.Rogue.ScarletDevilBullet::AI 96:field
+100704669 CalamityMod.Projectiles.Rogue.SupernovaBoom::AI 585:field
+100704700 CalamityMod.Projectiles.Rogue.SupernovaStealthBoom::AI 1054:field
+100705147 CalamityMod.ILEditing.ILChanges::DashMovementEdits 245:200
+100705288 CalamityMod.ILEditing.NetProtectionILChanges::NewNPCRule 9:field
+100706074 CalamityMod.Events.BossRushEvent::EndEffects 43:field
+100728493 CalamityMod.Events.BossRushEvent/<>c::<OnModLoad>b__34_12 56:field
+100723817 CalamityMod.CalPlayer.CalamityPlayer::MiscEffects 7812:field

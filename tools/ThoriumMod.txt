@@ -1,0 +1,26 @@
+ThoriumMod.Projectiles.EvisceratingClawPro::AI 0x0113 200
+ThoriumMod.Projectiles.LodestoneJavelinPro::AI 0x016c 200
+ThoriumMod.Projectiles.SerpentShieldPro::AI 0x00a9 200
+ThoriumMod.Projectiles.ShockRiflePro::AI 0x02ec 200
+ThoriumMod.Projectiles.SoulReaverPro::AI 0x016c 200
+ThoriumMod.Projectiles.TalonArrowPro::AI 0x016c 200
+ThoriumMod.Projectiles.TheBlackDaggerPro::AI 0x0193 200
+ThoriumMod.Projectiles.TitanJavelinPro::AI 0x01dd 200
+ThoriumMod.Projectiles.Thrower.AngelsEndPro::AI 0x02d2 200
+ThoriumMod.Projectiles.Thrower.BolasPro::AI 0x00b4 200
+ThoriumMod.Projectiles.Thrower.CactusNeedlePro::AI 0x013e 200
+ThoriumMod.Projectiles.Thrower.PaperExplosivePro::AI 0x01d0 200
+ThoriumMod.Projectiles.Thrower.ShadeKusarigamaPro::AI 0x0055 200
+ThoriumMod.Projectiles.Thrower.ShadowTippedJavelinPro::AI 0x016c 200
+ThoriumMod.Projectiles.Thrower.SleepingGiantPro::AI 0x02c1 200
+ThoriumMod.Projectiles.Thrower.SoftServeSundererPro::AI 0x017d 200
+ThoriumMod.Projectiles.Thrower.StalkersScissorsPro::AI 0x0147 200
+ThoriumMod.Projectiles.Thrower.SwampSpikePro::AI 0x0127 200
+ThoriumMod.Projectiles.Thrower.TerraKnifePro2::AI 0x0134 200
+ThoriumMod.Projectiles.Thrower.VoltHatchetPro::AI 0x020f 200
+# ProphecyPro compares timeLeft, not an NPC slot.
+ThoriumMod.Projectiles.Bard.BassoonPro::StickyAI 0x0087 200
+ThoriumMod.Projectiles.Bard.MeteoriteOboePro::StickyAI 0x021f 200
+ThoriumMod.Projectiles.Bard.TheMawPro::AI 0x02f8 200
+ThoriumMod.Projectiles.Bard.TheMawPro::BardModifyHitNPC 0x00a5 200
+ThoriumMod.Projectiles.Bard.TuningForkPro::StickyAI 0x0070 200

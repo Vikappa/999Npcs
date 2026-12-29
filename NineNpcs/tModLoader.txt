@@ -1,0 +1,219 @@
+8805824b-0d0b-4ae4-a8c3-1512ad3fe91c
+100663636 Terraria.Collision::EmptyTile 112:200
+100663990 Terraria.Item::GetShimmered 403:200
+100663997 Terraria.Item::CheckLavaDeath 93:200 123:200
+100663999 Terraria.Item::GetPickedUpByMonsters_Special 63:200
+100664000 Terraria.Item::GetPickedUpByMonsters_Money 254:200
+100664336 Terraria.Main::Initialize_Entities 70:201
+100664359 Terraria.Main::UpdateAudio_DecideOnTOWMusic 483:200
+100664360 Terraria.Main::UpdateAudio_DecideOnNewMusic 537:200
+100664392 Terraria.Main::DoUpdateInWorld 243:200 259:200 320:200
+100664458 Terraria.Main::DrawNPCs 20:199 308:200
+100664463 Terraria.Main::DrawNPCDirect_Inner 8201:200 16656:200
+100664531 Terraria.Main::CacheNPCDraws 122:200 215:200
+100664532 Terraria.Main::CacheProjDraws 250:200
+100664539 Terraria.Main::DrawWoF 63:200
+100664550 Terraria.Main::HelpText 828:200
+100664559 Terraria.Main::DrawNPCHousesInWorld 51:200
+100664565 Terraria.Main::DrawNPCHousesInUI 145:200
+100664581 Terraria.Main::HoverOverNPCs 496:200
+100664642 Terraria.Main::DrawInterface_14_EntityHealthBars 52:200 56:199 360:200
+100664643 Terraria.Main::DrawInterface_Healthbar_Worm 29:200
+100664658 Terraria.Main::DrawInterface_1_2_DrawEntityMarkersInWorld 133:200
+100664670 Terraria.Main::DrawInfoAccs 608:200 635:200 753:200
+100664675 Terraria.Main::CheckInvasionProgressDisplay 212:200
+100664740 Terraria.Main::DrawMap 1757:200 2468:200 3778:200
+100664882 Terraria.Main::UpdateTime 425:200 520:200
+100664886 Terraria.Main::UpdateTime_StartNight 128:200 201:200
+100664891 Terraria.Main::UpdateTime_SpawnTownNPCs 566:200
+100664913 Terraria.Main::get_ActiveNPCs 2:field
+100664956 Terraria.MessageBuffer::GetData 2662:200 8164:200 8452:200 9939:200 11173:200 13810:200 14170:200
+100665064 Terraria.Mount::UpdateEffects 407:200
+100665065 Terraria.Mount::CastSuperCartLaser 172:200
+100665103 Terraria.NetMessage::SendSection 124:200
+100665108 Terraria.NetMessage::SendNPCHousesAndTravelShop 65:200
+100665161 Terraria.NPC::get_HasValidTarget 25:get_HasNPCTarget 29:get_TranslatedTargetIndex
+100665163 Terraria.NPC::get_HasNPCTarget 6:500
+100665165 Terraria.NPC::get_TranslatedTargetIndex 1:get_HasNPCTarget
+100665180 Terraria.NPC::get_IsMechQueenUp 4:200
+100665183 Terraria.NPC::GetTargetData 11:get_HasNPCTarget 15:get_TranslatedTargetIndex
+100665186 Terraria.NPC::GetFullnameByID 24:200
+100665199 Terraria.NPC::UpdateFoundActiveNPCs 24:200
+100665214 Terraria.NPC::setNPCName 46:200
+100665215 Terraria.NPC::GetFirstNPCNameOrNull 24:200
+100665216 Terraria.NPC::MechSpawn 263:200
+100665245 Terraria.NPC::GetNPCLocation 291:200
+100665250 Terraria.NPC::HaveDryadDoStardewAnimation 150:200
+100665252 Terraria.NPC::AI_045_Golem 219:200
+100665256 Terraria.NPC::VanillaAI_Inner 1315:200 1950:200 8644:200 9346:200 18328:200 26372:200 27712:200 29378:200 31948:200 35724:200 58319:200 58505:200 62980:200 64384:200 64450:200 65203:200 67622:200 77852:200 91500:200 92395:200 92525:200 92932:200 99534:200 101540:200 103888:200 104743:200 104899:200 105065:200 110593:200 118041:200 118337:200 118519:200 123560:200 124181:200
+100665273 Terraria.NPC::AI_124_DeerclopsLeg 10:200
+100665277 Terraria.NPC::AI_122_PirateGhost 145:200
+100665279 Terraria.NPC::AI_065_Butterflies 846:200
+100665282 Terraria.NPC::AI_121_QueenSlime 2487:200
+100665286 Terraria.NPC::ShouldEmpressBeEnraged 25:200
+100665296 Terraria.NPC::AI_114_Dragonflies 447:200
+100665298 Terraria.NPC::AI_113_WindyBalloon_GetSlaveNPC 12:200
+100665299 Terraria.NPC::AI_112_FairyCritter 1833:200
+100665305 Terraria.NPC::AI_037_Destroyer 66:200 965:200
+100665306 Terraria.NPC::AI_005_EaterOfSouls 922:200
+100665313 Terraria.NPC::AI_006_Worms 3743:200 3798:200 4585:200
+100665318 Terraria.NPC::AI_007_FindGoodRestingSpot 301:200
+100665319 Terraria.NPC::AI_007_TryForcingSitting 126:200
+100665322 Terraria.NPC::AI_007_TownEntities 1766:200 7560:200 8155:200 8338:200 8559:200 9031:200 9327:200
+100665326 Terraria.NPC::AI_007_TownEntities_GetWalkPrediction 111:200
+100665331 Terraria.NPC::AI_003_Fighters 3726:200 10285:200 10883:200 11537:200 11902:200
+100665337 Terraria.NPC::AI_110_Betsy 1592:200
+100665338 Terraria.NPC::AI_026_Unicorns 157:200
+100665339 Terraria.NPC::AI_107_ImprovedWalkers 191:get_TranslatedTargetIndex 198:get_TranslatedTargetIndex 3101:200
+100665340 Terraria.NPC::AI_084_LunaticCultist 339:200 601:200 1058:200 1418:200 1739:200 2066:200 2390:200 3169:200 3530:200
+100665341 Terraria.NPC::AI_108_DivingFlyer 401:200
+100665342 Terraria.NPC::AI_109_DarkMage 476:200
+100665343 Terraria.NPC::AI_111_DD2LightningBug 469:200
+100665369 Terraria.NPC::TargetClosestUpgraded 156:200
+100665377 Terraria.NPC::CheckActive_WormSegments 61:200
+100665379 Terraria.NPC::checkDead 257:200 355:200 707:200
+100665382 Terraria.NPC::DropEoWLoot 40:200
+100665413 Terraria.NPC::PlayerInteraction 70:200 124:200 168:200 212:200 256:200 300:200 448:200
+100665415 Terraria.NPC::CanReleaseNPCs 40:200
+100665424 Terraria.NPC::SpawnNPC 98:200 279:200 3607:200 24029:200
+100665435 Terraria.NPC::AnyDanger 81:200
+100665438 Terraria.NPC::SpawnSkeletron 32:200 116:200
+100665439 Terraria.NPC::SpawnFaelings 289:200
+100665443 Terraria.NPC::SpawnBoss 46:200 71:200
+100665444 Terraria.NPC::NewNPC 176:200
+100665445 Terraria.NPC::GetAvailableNPCSlot 8:200
+100665448 Terraria.NPC::RerollVariationForNPCType 22:200
+100665460 Terraria.NPC::StrikeNPC 773:200
+100665467 Terraria.NPC::VanillaHitEffect 398:200 20422:200 24655:200 24829:200 25995:200 53192:200
+100665468 Terraria.NPC::CountNPCS 25:200
+100665469 Terraria.NPC::AnyHelpfulFairies 41:200
+100665470 Terraria.NPC::AnyNPCs 21:200
+100665471 Terraria.NPC::FindFirstNPC 21:200
+100665472 Terraria.NPC::NearSpikeBall 57:200
+100665484 Terraria.NPC::ResetNetOffsets 18:200
+100665517 Terraria.NPC::GetHurtByOtherNPCs 85:200
+100665532 Terraria.NPC::GetTileCollisionParameters 202:200 241:200
+100665544 Terraria.NPC::GetChat 208:200
+100665752 Terraria.Player::SetTalkNPC 10:200
+100665849 Terraria.Player::UpdateBuffs 982:200
+100665876 Terraria.Player::SpawnHallucination 71:200
+100665893 Terraria.Player::UpdateBiomes 605:200
+100665939 Terraria.Player::CollideWithNPCs 103:200
+100665949 Terraria.Player::JumpMovement 144:200 278:200
+100665950 Terraria.Player::DashMovement 199:200 436:200
+100665992 Terraria.Player::CollectTaxes 67:200
+100665997 Terraria.Player::Update 5162:200 9583:200
+100666028 Terraria.Player::Update_NPCCollision 393:200
+100666124 Terraria.Player::OnHurt_Part3 132:200
+100666129 Terraria.Player::GetRespawnTime 70:200
+100666207 Terraria.Player::SummonItemCheck 99:200
+100666219 Terraria.Player::VolatileGelatin 66:200
+100666241 Terraria.Player::ResetMeleeHitCooldowns 17:200
+100666242 Terraria.Player::UpdateMeleeHitCooldowns 21:200
+100666245 Terraria.Player::ItemCheck_MeleeHitNPCs 50:200
+100666255 Terraria.Player::ItemCheck_CatchCritters 31:200
+100666291 Terraria.Player::GetSparkleGuitarTarget 38:200
+100666292 Terraria.Player::GetZenithTarget 37:200
+100666359 Terraria.Player::isNearFairy 55:200
+100666360 Terraria.Player::isNearNPC 40:200
+100666421 Terraria.Player::.ctor 520:200
+100666443 Terraria.Player::MinionNPCTargetAim 37:200
+100666608 Terraria.Projectile::InitializeStaticThings 8:200
+100666609 Terraria.Projectile::ResetImmunity 17:200
+100666628 Terraria.Projectile::ghostHurt 36:200 154:200
+100666634 Terraria.Projectile::Damage 4062:200 6224:200 6744:200 6806:200
+100666643 Terraria.Projectile::SummonMonkGhast 40:200
+100666650 Terraria.Projectile::Update 433:200
+100666654 Terraria.Projectile::HandleMovement 4322:200
+100666687 Terraria.Projectile::VanillaAI 2141:200 3495:200 10562:200 22385:200 23775:200 24698:200 28949:200 30568:200 31812:200 32482:200f 32756:200 33306:200 33427:200 33911:200 34903:200 37449:200 39727:200 40312:200 44613:200 45042:200 54067:200 57709:200 62825:200 62913:200 63011:200 65660:200 67178:200 70370:200 74032:200 75337:200
+100666690 Terraria.Projectile::AI_111_DryadsWard 499:200
+100666695 Terraria.Projectile::AI_047_MagnetSphere_TryAttacking 112:200
+100666706 Terraria.Projectile::AI_185_LifeDrain 53:200
+100666709 Terraria.Projectile::AI_121_StardustDragon 205:200
+100666717 Terraria.Projectile::ResetLocalNPCHitImmunity 13:200
+100666718 Terraria.Projectile::AI_015_Flails 1049:200
+100666720 Terraria.Projectile::AI_015_Flails_Old 653:200
+100666722 Terraria.Projectile::AI_100_Medusa 297:200 370:200
+100666724 Terraria.Projectile::AI_120_StardustGuardian_FindTarget 39:200
+100666728 Terraria.Projectile::FindTargetWithinRange 54:200
+100666740 Terraria.Projectile::FindTargetWithLineOfSight 58:200
+100666752 Terraria.Projectile::AI_016 1852:200
+100666763 Terraria.Projectile::Minion_FindTargetInRange 97:200
+100666765 Terraria.Projectile::AI_067_TigerSpecialAttack 51:200
+100666773 Terraria.Projectile::AI_156_TryAttackingNPCs 99:200
+100666785 Terraria.Projectile::AI_147_Celeb2Rocket 523:200
+100666799 Terraria.Projectile::AI_001 1905:200 8139:200 12233:200 13172:200 14981:200
+100666801 Terraria.Projectile::AI_026 6447:200 10897:200 11413:200
+100666803 Terraria.Projectile::AI_062 1135:200 1266:200
+100666805 Terraria.Projectile::AI_099_1 820:200
+100666806 Terraria.Projectile::AI_099_2 278:200
+100666808 Terraria.Projectile::AI_130_FlameBurstTower_FindTarget 162:200
+100666809 Terraria.Projectile::AI_134_Ballista_FindTarget 150:200
+100666814 Terraria.Projectile::AI_136_BetsyBreath 10:200f
+100666815 Terraria.Projectile::AI_137_LightningAura 100:200
+100666816 Terraria.Projectile::AI_138_ExplosiveTrap 142:200
+100666835 Terraria.Projectile::Kill 17219:200 55274:200
+100666879 Terraria.Projectile::.ctor 27:200
+100667681 Terraria.Wiring::HitWireSingle 5052:200 5206:200
+100667693 Terraria.Wiring::Teleport 321:200 358:200
+100667722 Terraria.WorldGen::UnspawnTravelNPC 24:200
+100667723 Terraria.WorldGen::SpawnTravelNPC 33:200 40:200 82:200
+100667725 Terraria.WorldGen::FindAHomelessNPC 35:200
+100667726 Terraria.WorldGen::IsRoomConsideredAlreadyOccupied 39:200
+100667727 Terraria.WorldGen::CheckAchievement_RealEstateAndTownSlimes 35:200
+100667730 Terraria.WorldGen::IsRoomConsideredOccupiedForNPCIndex 44:200
+100667731 Terraria.WorldGen::ScoreRoom_IsThisRoomOccupiedBySomeone 101:200
+100667742 Terraria.WorldGen::meteor 164:200
+100667762 Terraria.WorldGen::clearWorld 523:200
+100668236 Terraria.WorldGen::UpdateWorld_Inner 172:200
+100668333 Terraria.WorldGen::TriggerLunarApocalypse 141:200 240:200
+100668334 Terraria.WorldGen::UpdateLunarApocalypse 65:200
+100668336 Terraria.WorldGen::GetRidOfCultists 51:200
+100668562 Terraria.Utilities.NPCUtils::SearchForTarget 56:200
+100670269 Terraria.ModLoader.BossBarLoader::PreDraw 7:field
+100670270 Terraria.ModLoader.BossBarLoader::PostDraw 7:field
+100671691 Terraria.ModLoader.ModBossBar::ValidateAndCollectNecessaryInfo 6:field
+100673379 Terraria.ModLoader.ProjectileLoader::ResizeArrays 52:200
+100674991 Terraria.ModLoader.IO.WorldIO::SaveNPCs 184:field
+100674992 Terraria.ModLoader.IO.WorldIO::LoadNPCs 20:field 76:field 79:field 82:field 120:field
+100675479 Terraria.ModLoader.Default.Patreon.OrianSetEffectPlayer::PostUpdate 73:field
+100686679 Terraria.ModLoader.Default.Patreon.OrianSetEffectPlayer/<>c__DisplayClass2_0::<PostUpdate>b__0 2:field
+100687748 Terraria.GameContent.CoinLossRevengeSystem/RevengeMarker::SpawnEnemy 96:200
+100678414 Terraria.GameContent.ShopHelper::GetNearbyResidentNPCs 104:200
+100678476 Terraria.GameContent.TeleportPylonsSystem::DoesPositionHaveEnoughNPCs 82:200
+100678592 Terraria.GameContent.UI.EmoteBubble::CheckForNPCsToReactToEmoteBubble 81:200
+100678599 Terraria.GameContent.UI.EmoteBubble::PickNPCEmote 35:200
+100678605 Terraria.GameContent.UI.EmoteBubble::ProbeTownNPCs 38:200
+100680029 Terraria.GameContent.UI.BigProgressBar.BigProgressBarSystem::TryFindingNPCToTrack 52:200
+100680030 Terraria.GameContent.UI.BigProgressBar.BigProgressBarSystem::TryTracking 4:200
+100680039 Terraria.GameContent.UI.BigProgressBar.BrainOfCthuluBigProgressBar::ValidateAndCollectNecessaryInfo 6:200 63:200
+100680041 Terraria.GameContent.UI.BigProgressBar.CommonBossBigProgressBar::ValidateAndCollectNecessaryInfo 6:200
+100680044 Terraria.GameContent.UI.BigProgressBar.DeerclopsBigProgressBar::ValidateAndCollectNecessaryInfo 6:200
+100680048 Terraria.GameContent.UI.BigProgressBar.EaterOfWorldsProgressBar::ValidateAndCollectNecessaryInfo 6:200 72:200
+100680050 Terraria.GameContent.UI.BigProgressBar.EaterOfWorldsProgressBar::TryFindingAnotherEOWPiece 28:200
+100680052 Terraria.GameContent.UI.BigProgressBar.GolemHeadProgressBar::ValidateAndCollectNecessaryInfo 6:200 79:200
+100680054 Terraria.GameContent.UI.BigProgressBar.GolemHeadProgressBar::TryFindingAnotherGolemPiece 26:200
+100680057 Terraria.GameContent.UI.BigProgressBar.LunarPillarBigProgessBar::ValidateAndCollectNecessaryInfo 6:200
+100680064 Terraria.GameContent.UI.BigProgressBar.MartianSaucerBigProgressBar::ValidateAndCollectNecessaryInfo 6:200 112:200
+100680066 Terraria.GameContent.UI.BigProgressBar.MartianSaucerBigProgressBar::TryFindingAnotherMartianSaucerPiece 26:200
+100680068 Terraria.GameContent.UI.BigProgressBar.MoonLordProgressBar::ValidateAndCollectNecessaryInfo 6:200 116:200
+100680071 Terraria.GameContent.UI.BigProgressBar.MoonLordProgressBar::TryFindingAnotherMoonLordPiece 30:200
+100680080 Terraria.GameContent.UI.BigProgressBar.PirateShipBigProgressBar::ValidateAndCollectNecessaryInfo 6:200
+100680082 Terraria.GameContent.UI.BigProgressBar.PirateShipBigProgressBar::TryFindingAnotherPirateShipPiece 26:200
+100680091 Terraria.GameContent.UI.BigProgressBar.TwinsBigProgressBar::ValidateAndCollectNecessaryInfo 6:200 64:200
+100680475 Terraria.GameContent.Shaders.WaterShaderData::DrawWaves 309:200
+100680720 Terraria.GameContent.ObjectInteractions.NPCSmartInteractCandidateProvider::ProvideCandidate 100:200
+100681307 Terraria.GameContent.Events.BirthdayParty::NaturalAttempt 46:200
+100681349 Terraria.GameContent.Events.DD2Event::StartVictoryScene 70:200
+100681361 Terraria.GameContent.Events.DD2Event::ClearAllDD2HostilesInGame 40:200
+100681367 Terraria.GameContent.Events.DD2Event::FindArenaHitbox 83:200
+100681369 Terraria.GameContent.Events.DD2Event::DropMedals 34:200
+100681372 Terraria.GameContent.Events.DD2Event::DropStarterCrystals 52:200
+100681376 Terraria.GameContent.Events.DD2Event::Difficulty_1_SpawnMonsterFromGate 58:200 379:200
+100681381 Terraria.GameContent.Events.DD2Event::Difficulty_2_SpawnMonsterFromGate 84:200 86:200 853:200 871:200
+100681385 Terraria.GameContent.Events.DD2Event::Difficulty_3_SpawnMonsterFromGate 97:200 99:200 954:200 972:200
+100681386 Terraria.GameContent.Events.DD2Event::IsStandActive 42:200
+100681397 Terraria.GameContent.Events.LanternNight::BossIsActive 28:200
+100681417 Terraria.GameContent.Events.MysticLogFairiesEvent::TrySpawningFairies 136:200
+100681434 Terraria.GameContent.Events.ScreenDarkness::Update 113:200
+100682139 Terraria.GameContent.Bestiary.NPCWasNearPlayerTracker::ScanWorldForFinds 81:200

@@ -1,0 +1,10 @@
+Configs: {
+	WorldInfo.DisplayName: Info mondo
+
+	WorldInfoConfig: {
+		Info: {
+			Label: Info
+			Tooltip: ""
+		}
+	}
+}

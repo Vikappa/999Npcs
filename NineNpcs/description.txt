@@ -1,0 +1,7 @@
+999Npcs — experimental native NPC slot expansion for tModLoader 2026.10.3.1.
+Install the same mod on the server and all clients. Use disposable worlds during testing.
+This build does not replace tModLoader or other mod files.
+Recognizes forward and reverse NPC loops, targeting, slot guards and spawn checks in other mods at load time.
+Use /npc999 for the census, /npc999 info for world data and /npc999 compat for the local report.
+Custom AI, private arrays and packet formats may require additional support.
+World data is also available from the mod's Config button.

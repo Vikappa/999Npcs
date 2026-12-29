@@ -1,0 +1,241 @@
+// Test-only mod. Never packaged with NineNpcs. Used with temporary worlds only.
+using System;
+using System.IO;
+using System.Threading;
+using System.Reflection;
+using System.Linq;
+using Terraria;
+using Terraria.IO;
+using Terraria.ID;
+using Terraria.DataStructures;
+using Terraria.GameContent.NetModules;
+using Terraria.Localization;
+using Terraria.ModLoader;
+namespace NetProbe;
+
+// A successful State 10 alone is insufficient: MessageBuffer assigns that
+// state before Player.Spawn(), and NetMessage catches exceptions afterwards.
+public sealed class NetProbe : Mod {
+    internal static volatile bool Ack;
+    public override void HandlePacket(BinaryReader reader,int whoAmI) {
+        int target=reader.ReadInt16();
+        if (Main.netMode==NetmodeID.Server) {
+            if (Netplay.Clients[whoAmI].State!=10 || !Main.player[whoAmI].active ||
+                !Session.Frozen || target!=Main.player[whoAmI].MinionAttackTargetNPC ||
+                (target!=998 && target!=997 && target!=996) || !Main.npc[target].active)
+                throw new InvalidDataException("Post-spawn minion target mismatch");
+            if (target==996) {
+                if (!Session.Pair || Main.player[whoAmI].name!="ChainVisitor" ||
+                    !Main.player.Any(p=>p.active && p.name=="ChainTester") || !Session.HitObserved())
+                    throw new InvalidDataException("Second player's hit was not applied to slot 512");
+                Logger.Info("SERVER PAIR saw 7 damage at slot 512, slot 0 intact");
+            }
+            Logger.Info("SERVER CONFIRMED target="+target);
+            var reply=GetPacket();
+            reply.Write((short)target);
+            reply.Send(whoAmI);
+        }
+        else if (Main.netMode==NetmodeID.MultiplayerClient && target==Session.Target)
+            Ack=true;
+    }
+}
+
+public sealed class Session : ModSystem {
+    const int Cap=999;
+    internal static bool Frozen;
+    static volatile bool spawned;
+    internal static bool Pair => Environment.GetEnvironmentVariable("NINE_TEST_PAIR")=="1";
+    internal static int Target => Environment.GetEnvironmentVariable("NINE_TEST_ROLE") switch {
+        "join"=>998, "visitor"=>996, _=>997
+    };
+    internal static bool HitObserved() => Main.npc[512].life==Main.npc[512].lifeMax-7 &&
+        Main.npc[0].life==Main.npc[0].lifeMax;
+    string Role => Environment.GetEnvironmentVariable("NINE_TEST_ROLE");
+    public override void Load() {
+        if (!Main.dedServ || Role is not ("server" or "join" or "rejoin" or "visitor")) throw new Exception("Test session only");
+        Netplay.UseUPNP=false;
+        On_Netplay.StartBroadCasting += orig=>{};
+        if (Role!="server") {
+            // ModAchievement is Client-only and doesn't load under -server.
+            // Exclude only the achievement callback in the headless driver.
+            // Keep the other world-entry callbacks and all network code live.
+            if (ModLoader.TryGetMod("ThoriumMod",out var thorium)) {
+                var method=thorium.Code.GetType("ThoriumMod.ThoriumWorld",true)
+                    .GetMethod("ProcessWorldLoadAchievements",new[]{typeof(Player)});
+                MonoModHooks.Add(method,(Action<Player>)(_=>{}));
+                Mod.Logger.Info("Headless peer excludes Thorium world-entry achievements");
+            }
+            // Dedicated builds dispatch incoming chat as server input. Consume
+            // the actual client message format without requiring chat UI.
+            On_NetTextModule.Deserialize += (orig,self,reader,sender) => {
+                reader.ReadByte();
+                NetworkText.Deserialize(reader);
+                reader.ReadRGB();
+                return true;
+            };
+            On_Player.Spawn += (orig,player,context) => {
+                // Begin at world spawn so the camera never needs to jump
+                // across the map. A dedicated peer has no graphics device.
+                if (context==PlayerSpawnContext.SpawningIntoWorld && player.whoAmI==Main.myPlayer)
+                    player.position=new Microsoft.Xna.Framework.Vector2(Main.spawnTileX*16,Main.spawnTileY*16);
+                orig(player,context);
+                if (context==PlayerSpawnContext.SpawningIntoWorld && player.whoAmI==Main.myPlayer)
+                    spawned=true;
+            };
+        }
+    }
+    static (int head,int body,int tail,int size) Types() {
+        if (ModLoader.TryGetMod("CalamityMod",out var c))
+            return (c.Find<ModNPC>("DevourerofGodsHead").Type,c.Find<ModNPC>("DevourerofGodsBody").Type,c.Find<ModNPC>("DevourerofGodsTail").Type,102);
+        return (NPCID.TheDestroyer,NPCID.TheDestroyerBody,NPCID.TheDestroyerTail,82);
+    }
+    static void Check(bool ok,string msg) {
+        if (!ok) throw new Exception(msg);
+    }
+    static bool Complete() {
+        var (head,body,tail,size)=Types();
+        if (Main.npc[Cap].active) throw new Exception("Active sentinel");
+        for (int i=0;i<Cap;i++) {
+            var n=Main.npc[i];
+            if (!n.active || n.whoAmI!=i || n.life<=0) return false;
+            if (i<Cap-size) {
+                if (n.type!=NPCID.BlueSlime) return false;
+            }
+            else {
+                if (i>Cap-size && i<Cap-1 && n.type!=body) return false;
+                if (i==Cap-size ? n.type!=head : n.ai[1]!=i-1) return false;
+                if (i==Cap-1 ? n.type!=tail : n.ai[0]!=i+1) return false;
+            }
+        }
+        return true;
+    }
+    public override void PostUpdateEverything() {
+        if (Role!="server" || Frozen) return;
+        var player=Main.player.FirstOrDefault(p=>p.active && p.name=="ChainTester" && Netplay.Clients[p.whoAmI].State==10);
+        if (player==null) return;
+        var (head,_,_,size)=Types();
+        for (int i=0;i<Cap;i++) Main.npc[i].active=false;
+        Main.dayTime=false;
+        Main.time=500;
+        int x=(int)player.Center.X+800, y=(int)player.Center.Y-100;
+        var source=new EntitySource_Misc("NineNetTest");
+        for (int i=0;i<Cap-size;i++)
+            Check(NPC.NewNPC(source,x,y,NPCID.BlueSlime)==i,"Filler "+i);
+        int start=NPC.NewNPC(source,x,y,head,1,Target:player.whoAmI);
+        Check(start==Cap-size,"Head slot "+start);
+        Main.npc[start].AI();
+        Check(Complete(),"Server chain");
+        // Freeze movement and AI after creation to give the reconnecting peer
+        // a deterministic snapshot. No synthetic NPC frames or handshake.
+        Frozen=true;
+        for (int i=0;i<Cap;i++) {
+            Main.npc[i].velocity=default;
+            Main.npc[i].damage=0;
+            NetMessage.SendData(MessageID.SyncNPC,number:i);
+        }
+        Mod.Logger.Info("SERVER CHAIN 999 head="+start+" tail=998");
+    }
+    public override void PostSetupRecipes() {
+        if (Role=="server") return;
+        try {
+            Main.myPlayer=0;
+            Main.clientUUID ??= Guid.NewGuid().ToString();
+            Lighting.Initialize();
+            string name=Role=="visitor"?"ChainVisitor":"ChainTester";
+            new PlayerFileData(Path.Combine(Main.SavePath,name+".plr"),false) {
+                Player=new Player { whoAmI=0, name=name, active=true }
+            }.SetAsActive();
+            // Match the final initialization of a freshly loaded player file.
+            Main.LocalPlayer.savedPerPlayerFieldsThatArentInThePlayerClass = new();
+            Terraria.GameContent.Creative.CreativePowerManager.Instance.ResetDataForNewPlayer(Main.LocalPlayer);
+            // InnerClientLoop calls Main.player[Main.myPlayer].FindSpawn() on the
+            // State 5->6 transition. DedServ never creates a local player and
+            // ClientLoopSetup only fills slots 0..254, so give every slot a
+            // body (slot 0 is the test character) before the TCP thread starts.
+            for (int i=1; i<Main.player.Length; i++) Main.player[i] ??= new Player { whoAmI=i };
+            // The State 4 block of InnerClientLoop calls Main.Map.Load() whenever
+            // mapEnabled (true by default). MapHelper.Initialize never runs in a
+            // DedServ process, so Main.Map is still null there; a headless joiner
+            // has no map UI anyway.
+            Main.mapEnabled=false;
+            Netplay.Initialize();
+            Netplay.SetRemoteIP("127.0.0.1");
+            Netplay.ListenPort=int.Parse(Environment.GetEnvironmentVariable("NINE_TEST_PORT"));
+            // This peer runs inside Main.DedServ, so Main.dedServ stays true even
+            // after the client thread switches Main.netMode to 1. NetMessage.CheckBytes
+            // then guards on Main.dedServ and reads Netplay.Clients[256], one past the
+            // 256-slot server table. Grow the table by a single initialized slot before
+            // the client thread starts: CheckBytes may run on that thread.
+            if (Netplay.Clients.Length<257) {
+                var table=new RemoteClient[257];
+                Array.Copy(Netplay.Clients,table,Netplay.Clients.Length);
+                table[256]=new RemoteClient();
+                Netplay.Clients=table;
+            }
+            Netplay.StartTcpClient();
+            var pump=typeof(Main).GetMethod("ConsumeAllMainThreadActions",BindingFlags.Static|BindingFlags.NonPublic);
+            var timer=System.Diagnostics.Stopwatch.StartNew();
+            int state=-1;
+            bool sent=false, waiting=false;
+            while (timer.Elapsed.TotalSeconds<140) {
+                Thread.Sleep(10);
+                pump.Invoke(null,null);
+                if (Main.netMode==1 && NetMessage.buffer[256].checkBytes) NetMessage.CheckBytes();
+                if (state!=Netplay.Connection.State) {
+                    state=Netplay.Connection.State;
+                    Mod.Logger.Info("Netplay "+state+" "+Main.statusText+" | "+Diag());
+                }
+                if (state==10 && !spawned && timer.Elapsed.TotalSeconds>15)
+                    throw new Exception("Player.Spawn did not complete");
+                Check(!Netplay.Disconnect,"Disconnected "+Main.statusText);
+                if (state==10 && spawned && Complete() && !sent) {
+                    sent=true;
+                    if (Role=="visitor") {
+                        var hit=new NPC.HitInfo { Damage=7, SourceDamage=7, DamageType=DamageClass.Generic, HideCombatText=true };
+                        NetMessage.SendStrikeNPC(Main.npc[512],in hit);
+                    }
+                    Main.LocalPlayer.MinionAttackTargetNPC=Target;
+                    NetMessage.SendData(MessageID.MinionAttackTargetUpdate,number:Main.myPlayer);
+                    var request=Mod.GetPacket();
+                    request.Write((short)Target);
+                    request.Send();
+                }
+                if (sent && NetProbe.Ack && Complete()) {
+                    if (Pair && Role=="join") {
+                        if (!waiting) {
+                            Mod.Logger.Info("PAIR READY");
+                            waiting=true;
+                        }
+                        if (!HitObserved() || !Main.player.Any(p=>p.name=="ChainVisitor" && p.MinionAttackTargetNPC==996))
+                            continue;
+                        Mod.Logger.Info("PAIR RECEIVED 7 damage at 512 and visitor target 996");
+                    }
+                    if (Pair && Role=="rejoin" && !HitObserved()) continue;
+                    Mod.Logger.Info("CLIENT PASSED "+Role+" 999 active, links intact, tail=998, target="+Target);
+                    Netplay.Disconnect=true;
+                    Thread.Sleep(250);
+                    Environment.Exit(0);
+                }
+            }
+            throw new Exception("Timed out "+Main.statusText+", active "+Main.npc.Count(n=>n.active));
+        }
+        catch(Exception e) { Mod.Logger.Error(e); Mod.Logger.Error("DIAG "+Diag()); Environment.Exit(1); }
+    }
+
+    static string Diag() {
+        try {
+            int pl=Main.player?.Length??-1;
+            string P(int i) => i>=0 && i<pl ? (Main.player[i]!=null ? "set" : "NULL") : "oob";
+            return $"myPlayer={Main.myPlayer} {P(Main.myPlayer)} p0={P(0)} p1={P(1)} p255={P(255)}" +
+                $" netMode={Main.netMode} dedServ={Main.dedServ} state={Netplay.Connection.State}" +
+                $" status={Main.statusText} afd={(Main.ActivePlayerFileData?.Player!=null ? "player" : "null")}" +
+                $" lock={Main.loadMapLock} cleared={WorldGen.worldCleared} clients={Netplay.Clients.Length}";
+        }
+        catch (Exception e) { return "diag-failed "+e.GetType().Name; }
+    }
+}
+
+public sealed class Freeze : GlobalNPC {
+    public override bool PreAI(NPC npc) => !Session.Frozen;
+    public override bool CheckActive(NPC npc) => !Session.Frozen;
+}

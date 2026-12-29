@@ -1,0 +1,9 @@
+displayName = 999Npcs
+author = Vincenzo
+version = 0.5.1
+side = Both
+sortBefore = CalamityMod, ThoriumMod, DummyForge
+buildIgnore = *.csproj, *.user, obj/*, bin/*, .vs/*
+hideCode = false
+hideResources = false
+includeSource = true
